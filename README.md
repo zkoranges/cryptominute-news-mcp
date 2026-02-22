@@ -10,6 +10,10 @@ The most comprehensive crypto news intelligence MCP server. **8 tools. 50+ sourc
 
 **No API keys required.** Connect your AI assistant to real-time crypto intelligence in under a minute.
 
+<p align="center">
+  <img src="demo.gif" alt="CryptoMinute MCP Server Demo" width="900">
+</p>
+
 ---
 
 ## Why CryptoMinute?
