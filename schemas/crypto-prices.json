@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://api.cryptominute.com/schemas/crypto-prices",
+  "title": "Crypto Prices",
+  "description": "Historical OHLCV price data",
+  "type": "object",
+  "properties": {
+    "symbol": {
+      "type": "string",
+      "description": "Cryptocurrency symbol (e.g., BTC, ETH) - required",
+      "pattern": "^[A-Z]+$"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Start date for price data (YYYY-MM-DD format)"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date", 
+      "description": "End date for price data (YYYY-MM-DD format)"
+    },
+    "days": {
+      "type": "integer",
+      "description": "Number of days of price data to retrieve (alternative to date range)",
+      "minimum": 1,
+      "maximum": 3650,
+      "default": 30
+    },
+    "page": {
+      "type": "integer",
+      "description": "Page number for pagination (default: 1)",
+      "minimum": 1,
+      "default": 1
+    },
+    "limit": {
+      "type": "integer",
+      "description": "Items per page (default: 100, max: 1000)",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 100
+    },
+    "order": {
+      "type": "string",
+      "description": "Sort order by date (asc or desc)",
+      "enum": ["asc", "desc"],
+      "default": "desc"
+    }
+  },
+  "required": ["symbol"],
+  "additionalProperties": false
+}

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://api.cryptominute.com/schemas/crypto-flash-posts",
+  "title": "Crypto Flash Posts",
+  "description": "Real-time flash posts from cryptocurrency Telegram channels",
+  "type": "object",
+  "properties": {
+    "page": {
+      "type": "integer",
+      "description": "Page number for pagination (default: 1)",
+      "minimum": 1,
+      "default": 1
+    },
+    "limit": {
+      "type": "integer",
+      "description": "Items per page (default: 20, max: 500)",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 20
+    },
+    "ticker": {
+      "type": "string",
+      "description": "Filter by cryptocurrency ticker symbol (e.g., BTC, ETH)",
+      "pattern": "^[A-Z]+$"
+    },
+    "since": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Get posts since this datetime (RFC3339 format)"
+    },
+    "source_id": {
+      "type": "integer",
+      "description": "Filter by flash source ID",
+      "minimum": 1
+    },
+    "source_name": {
+      "type": "string",
+      "description": "Filter by flash source name (exact match)"
+    },
+    "channel_ids": {
+      "type": "string",
+      "description": "Comma-separated list of Telegram channel IDs"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Start date for filtering posts (RFC3339 format)"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date-time", 
+      "description": "End date for filtering posts (RFC3339 format)"
+    },
+    "sort_by": {
+      "type": "string",
+      "description": "Field to sort by (default: posted_at)",
+      "enum": ["posted_at", "id"],
+      "default": "posted_at"
+    },
+    "sort_order": {
+      "type": "string",
+      "description": "Sort order (default: desc)",
+      "enum": ["asc", "desc"],
+      "default": "desc"
+    }
+  },
+  "additionalProperties": false
+}

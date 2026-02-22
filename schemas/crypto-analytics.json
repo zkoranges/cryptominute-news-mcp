@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://api.cryptominute.com/schemas/crypto-analytics",
+  "title": "Crypto Analytics",
+  "description": "Five-dimensional narrative analytics for crypto news. Returns chart data with signals (Attention, Importance, Momentum, Conviction, Volatility) and supporting news articles.",
+  "type": "object",
+  "properties": {
+    "ticker": {
+      "type": "string",
+      "description": "Cryptocurrency ticker symbol (e.g., BTC, ETH)",
+      "pattern": "^[A-Z]+$"
+    },
+    "period": {
+      "type": "string",
+      "description": "Analysis time period",
+      "enum": ["7d", "30d", "90d", "1y"],
+      "default": "30d"
+    },
+    "min_reach_score": {
+      "type": "number",
+      "description": "Minimum source reach score for articles to include (default: 3.5)",
+      "minimum": 0,
+      "default": 3.5
+    },
+    "page": {
+      "type": "integer",
+      "description": "Page number for news article pagination (default: 1)",
+      "minimum": 1,
+      "default": 1
+    },
+    "limit": {
+      "type": "integer",
+      "description": "News articles per page (default: 20, max: 100)",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 20
+    }
+  },
+  "required": ["ticker"],
+  "additionalProperties": false
+}

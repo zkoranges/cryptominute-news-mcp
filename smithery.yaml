@@ -1,0 +1,15 @@
+# Smithery configuration: https://smithery.ai/docs/config#smitheryyaml
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      cmApiBase:
+        type: string
+        description: CryptoMinute API base URL
+        default: "https://api.cryptominute.com"
+  commandFunction:
+    |-
+    (config) => ({command: 'docker', args: ['run', '-i', '--rm', '-e', `CM_API_BASE=${config.cmApiBase || 'https://api.cryptominute.com'}`, 'ghcr.io/zkoranges/cryptominute-news-mcp:latest', '--protocol', 'stdio']})
+  exampleConfig:
+    cmApiBase: "https://api.cryptominute.com"
